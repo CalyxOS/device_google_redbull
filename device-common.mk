@@ -193,6 +193,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.ese.xml \
     frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.uicc.xml
 
+# Audio effects
+PRODUCT_PACKAGES += \
+    libqcomvoiceprocessingdescriptors
+
 # Audio fluence, ns, aec property, voice and media volume steps
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.audio.sdk.fluencetype=fluencepro \
@@ -779,6 +783,12 @@ PRODUCT_PACKAGES += \
 
 # power HAL
 -include hardware/google/pixel/power-libperfmgr/aidl/device.mk
+
+# USB HAL
+PRODUCT_PACKAGES += \
+    android.hardware.usb-service.redbull
+PRODUCT_PACKAGES += \
+    android.hardware.usb.gadget-service.redbull
 
 # mm_event
 -include hardware/google/pixel/mm/device.mk
